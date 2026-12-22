@@ -144,6 +144,10 @@ Each vault or project folder keeps its own relay and its own rules.
 
 A sender code is taken on trust, not proved. Any chat with the folder connected could claim another chat's code. The real boundary is which folders you connect to which chats.
 
+Every commit on `main` and every release tag is signed. A check in `.github/workflows/signers.yml` runs on each push to `main`, each pushed `v*` tag and each pull request, and fails unless every commit since the check was added, and every `v*` tag on those commits, is signed by a key listed in `.github/allowed_signers`. Each commit is checked against the list as it stood in the commit before it, so a commit cannot vouch for itself by adding its own key. A green mark on a commit means that commit and all history back to the one that added the list were signed by a listed key; commits older than that were not checked. A commit made in GitHub's web editor turns the check red by design: GitHub signs it with its own key, which is not in the list.
+
+The check cannot stop a push. It runs afterwards, fails within minutes and leaves a red mark on the commit. It also does not defend against someone who can edit the workflow file itself: sign-in protection on the account that owns the repository does that.
+
 ## Cleanup
 
 `done/` is a short hold, not an archive. The folder's owner prunes consumed messages after 14 days. What a message decided should live in the documents of the chat that acted on it, and in your version history. If the folder is in a git repository, prune only removes files that are committed and unchanged, so a copy always stays in history. Some hosts block deletes in connected folders until you allow them; prune then stops and says so.

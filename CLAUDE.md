@@ -43,8 +43,9 @@ is the plugin's manifest and `.claude-plugin/marketplace.json` lists the plugin 
 is no server, hosting, database, auth or external API, and nothing bills per call. The tool
 edits Markdown files in a relay folder on the user's own machine.
 
-**Deploy targets and what "pushed" means for each:** there is no CI and no deployed site, but
-the repository is public, so a push to `main` publishes the source immediately — and `main`
+**Deploy targets and what "pushed" means for each:** there is no deployed site, and the only
+CI is the signing check in `.github/workflows/signers.yml`, which builds and deploys nothing.
+But the repository is public, so a push to `main` publishes the source immediately — and `main`
 is what an install from GitHub reads. Someone who added the marketplace gets a new copy of
 the plugin once the `version` in `.claude-plugin/plugin.json` on `main` differs from the one
 they have, so a push that changes that version is a release to them. The other shipping
@@ -77,8 +78,11 @@ Verified by running them once on 2026-12-21, Python 3.9.6, from the repository r
   the warnings are these and no others: `CLAUDE.md at the plugin root is not loaded as
   project context`, which is this file and is meant, and a plugin-directory note that no icon
   was found. Any other warning, or a last line that reads `Validation failed`, is a failure.
-- **There is no linter, no type checker and no CI.** The `# noqa` comment in the tests is not
-  backed by any configured linter. No criterion may name one of these.
+- **There is no linter and no type checker, and the only CI is the signers workflow.**
+  `.github/workflows/signers.yml` runs on a push to `main`, a pushed `v*` tag and a pull
+  request, and checks signatures only: it runs none of the commands above. The `# noqa`
+  comment in the tests is not backed by any configured linter. No criterion may name a
+  linter, a type checker or a CI check other than that one.
 - **A failed gate is not rerun without the human's word.** If your own new code is the
   cause, fix it and say so; the rerun still waits.
 
@@ -118,7 +122,8 @@ approves: a guard or a promise in `relay.py`; the relay folder format; a rule in
 `AGENTS.md` made looser than it was; and anything that changes what an install or a release
 puts on someone's machine — the file list in `packaging/build.py`, and a source, a name or a
 component key in `.claude-plugin/plugin.json` or `.claude-plugin/marketplace.json` (a version
-number on its own is not one).
+number on its own is not one); and the signing check — `.github/workflows/signers.yml` and
+`.github/allowed_signers`, the list of keys it trusts.
 Where this file says a change stops for review, it wins over an instruction to commit.
 
 ## Deploy gates
@@ -191,8 +196,9 @@ removes them.
 - **SELF-CAUGHT ERRORS ARE REPORTED, not cleaned away.** If you broke something and fixed it
   inside the run, it is numbered under Surprises. The near-miss is information; a tidy diff
   that buries it loses that information.
-- **NEVER NAME A GATE THAT DOES NOT EXIST.** This repo has no linter, no type checker and no CI
-  — a criterion naming a
+- **NEVER NAME A GATE THAT DOES NOT EXIST.** This repo has no linter and no type checker, and
+  its only CI is the signers workflow, which checks signatures and nothing else — a criterion
+  naming a
   check that never runs closes on nothing, indistinguishably from passing. A gate is worth
   exactly what its negative case can see.
 - **A GATE THAT FAILS SOFTLY IS WORSE THAN ONE THAT DOES NOT EXIST.** A step that warns and
@@ -230,8 +236,10 @@ removes them.
   included, is taken only once it is seven days old by its release date, because most poisoned
   releases are caught and pulled within days. A fix for a published advisory is the
   exception. An automated update pull request is read and applied by a task, never merged by
-  a machine. This repo has no third-party dependency and no automated updater; the rule binds
-  from the day one is proposed.
+  a machine. This repo's only third-party dependency is `actions/checkout` in
+  `.github/workflows/signers.yml`, pinned to a full commit hash with its version in a
+  trailing comment. There is no Dependabot and no other automated updater, so that pin is
+  updated by hand, under the seven-day rule.
 - **CODE THAT ATTACKS OTHER CODE IS WRITTEN BLIND.** Where code is written to attack other
   code, a separate session writes it, and that session never sees the code under test or the
   expected results.

@@ -1,0 +1,98 @@
+name: signers
+
+# Fails unless every commit from the anchor to the head, and every v* tag pointing at or
+# after the anchor, is signed by a key listed in .github/allowed_signers as that file stood
+# in the commit's parent. The anchor is the first commit on main that added the file; it is
+# checked against the file it adds, and commits before it are not checked.
+#
+# This runs after a push, so it cannot stop one: it fails and shows a red mark. It does not
+# defend against someone who can also edit this file.
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  signers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Every commit and release tag is signed by an allowed key
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          file=.github/allowed_signers
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          failed=0
+          fail() { echo "FAIL $1: $2"; failed=1; }
+
+          head=$(git rev-parse --verify -q "${HEAD_SHA:-HEAD}^{commit}") || {
+            echo "FAIL: the head commit is not in this checkout"; exit 1; }
+
+          # The anchor: the first commit on main that added the file.
+          added=$(git log --first-parent --diff-filter=A --format=%H --reverse "$head" -- "$file")
+          anchor=${added%%$'\n'*}
+          [ -n "$anchor" ] || { echo "FAIL: no anchor: no commit on this history added $file"; exit 1; }
+
+          # Writes the allowed signers that apply to a commit: its first parent's copy, or
+          # its own for the anchor. Any other commit whose parent has no copy is refused,
+          # so a second commit that adds the file from nothing cannot vouch for itself.
+          signers_for() {
+            local commit=$1 source
+            if [ "$commit" = "$anchor" ]; then
+              source=$commit
+            else
+              source=$(git rev-parse --verify -q "$commit^1") || return 1
+            fi
+            git show "$source:$file" > "$tmp/signers" 2>/dev/null || return 1
+            [ -s "$tmp/signers" ]
+          }
+          verify() {
+            git -c gpg.format=ssh -c gpg.ssh.allowedSignersFile="$tmp/signers" "$@" 2>/dev/null
+          }
+
+          commits=$(printf '%s\n' "$anchor"; git rev-list --reverse "$head" "^$anchor")
+          count=0
+          for commit in $commits; do
+            count=$((count + 1))
+            if ! signers_for "$commit"; then
+              fail "commit $commit" "no readable $file in its parent"
+              continue
+            fi
+            grade=$(verify log -1 --format='%G?' "$commit") || grade=E
+            if [ "$grade" = N ]; then
+              fail "commit $commit" "not signed"
+            elif [ "$grade" != G ] || ! verify verify-commit "$commit" >/dev/null; then
+              fail "commit $commit" "not signed by a key in its parent's $file"
+            fi
+          done
+          [ "$count" -gt 0 ] || { echo "FAIL: empty range"; exit 1; }
+
+          tags=0
+          for tag in $(git tag --list 'v*'); do
+            target=$(git rev-parse --verify -q "$tag^{commit}") || {
+              fail "tag $tag" "does not point at a commit"; continue; }
+            git merge-base --is-ancestor "$anchor" "$target" || continue
+            tags=$((tags + 1))
+            if ! signers_for "$target"; then
+              fail "tag $tag" "no readable $file in the parent of the commit it points at"
+            elif [ "$(git cat-file -t "refs/tags/$tag")" != tag ]; then
+              fail "tag $tag" "not signed"
+            elif ! verify verify-tag "$tag" >/dev/null; then
+              fail "tag $tag" "not signed by a key in $file as its commit's parent had it"
+            fi
+          done
+
+          [ "$failed" -eq 0 ] || exit 1
+          echo "OK: $count commits from anchor $anchor to $head, and $tags release tags, are signed by an allowed key"
