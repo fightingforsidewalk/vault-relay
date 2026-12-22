@@ -22,7 +22,7 @@ Left alone, chats will happily trade updates forever. So the rules start with ge
 
 ## Installing
 
-**From a file, for Claude.** Download `vault-relay.plugin` from the [latest release](https://github.com/fightingforsidewalk/vault-relay/releases/latest) and upload it in the Claude apps: open Customize, then Plugins (or Plugins, if your sidebar shows that instead), choose Add, then Upload plugin.
+**From a file, for Claude.** Download `vault-relay.plugin` from the [latest release](https://github.com/fightingforsidewalk/vault-relay/releases/latest) and upload it in the Claude apps: open Customize, then Plugins, choose Add, then Upload plugin.
 
 **From GitHub, for Claude.** This repository is its own plugin marketplace, so Claude can add the plugin straight from it and pick up new versions from the same place.
 

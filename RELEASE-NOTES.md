@@ -10,7 +10,7 @@ vault-relay 1.4.0 can be installed straight from GitHub. Nothing about how the r
 
 ### Highlights
 
-- **Install from GitHub.** The repository is now its own plugin marketplace. In the Claude apps, open Customize, then Plugins, choose Add, then Add marketplace, and enter `fightingforsidewalk/vault-relay`. In Claude Code, run `/plugin marketplace add fightingforsidewalk/vault-relay`, then `/plugin install vault-relay@fightingforsidewalk`. New versions arrive from the same place.
+- **Install from a file or from GitHub.** Uploading `vault-relay.plugin` from this release works in the Claude apps: open Customize, then Plugins, choose Add, then Upload plugin. The repository is also now its own plugin marketplace. In Claude Code, run `/plugin marketplace add fightingforsidewalk/vault-relay`, then `/plugin install vault-relay@fightingforsidewalk`, and new versions arrive from the same place. In the Claude apps, Add, then Add marketplace, takes `fightingforsidewalk/vault-relay`, but the app may refuse it ("repository not found") unless GitHub is connected; the file upload works without that.
 - **The repository is laid out as the plugin.** The skill is now at `skills/vault-relay/SKILL.md`, the tool at `skills/vault-relay/scripts/relay.py` and the plugin manifest at `.claude-plugin/plugin.json`, the paths they have always had inside the plugin. A new `.claude-plugin/marketplace.json` lists the plugin for the GitHub install. There is one copy of every file.
 - **Neutral examples.** Examples in the README, the skill, `AGENTS.md` and these notes now use plain chat names, such as "send this to the review chat".
 - **License holder.** The license holder name changed to Fighting For Sidewalk.
@@ -31,8 +31,8 @@ Unchanged from 1.3.
 
 ### Getting it
 
-- **From GitHub, for Claude:** add the marketplace `fightingforsidewalk/vault-relay` and install the vault-relay plugin.
 - **As a file, for Claude:** upload `vault-relay.plugin` from this release.
+- **From GitHub, for Claude:** add the marketplace `fightingforsidewalk/vault-relay` and install the vault-relay plugin. The Claude apps may refuse the marketplace unless GitHub is connected.
 - **For other agents:** download `relay.py` and `AGENTS.md` from this release.
 - **Build it yourself:** `python3 packaging/build.py dist` packs the plugin from this repository.
 
