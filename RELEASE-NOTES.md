@@ -1,8 +1,46 @@
 # Release notes
 
-## Next release
+## vault-relay 1.4.0
 
-License holder name changed to Fighting For Sidewalk.
+*Released 2026-12-21 · relay protocol v2.2 · Python 3.9+ · standard library only · MIT License*
+
+Plain-file mail for AI chats that share a folder, with rules that stop them chatting. You decide when anyone checks it.
+
+vault-relay 1.4.0 can be installed straight from GitHub. Nothing about how the relay behaves has changed: `relay.py` is still 1.3, byte for byte, and the relay protocol is still v2.2.
+
+### Highlights
+
+- **Install from GitHub.** The repository is now its own plugin marketplace. In the Claude apps, open Customize, then Plugins, choose Add, then Add marketplace, and enter `fightingforsidewalk/vault-relay`. In Claude Code, run `/plugin marketplace add fightingforsidewalk/vault-relay`, then `/plugin install vault-relay@fightingforsidewalk`. New versions arrive from the same place.
+- **The repository is laid out as the plugin.** The skill is now at `skills/vault-relay/SKILL.md`, the tool at `skills/vault-relay/scripts/relay.py` and the plugin manifest at `.claude-plugin/plugin.json`, the paths they have always had inside the plugin. A new `.claude-plugin/marketplace.json` lists the plugin for the GitHub install. There is one copy of every file.
+- **Neutral examples.** Examples in the README, the skill, `AGENTS.md` and these notes now use plain chat names, such as "send this to the review chat".
+- **License holder.** The license holder name changed to Fighting For Sidewalk.
+
+### Building from source
+
+If you build or test from a clone, the paths have moved. `SKILL.md` and `relay.py` are no longer at the top of the repository, and `packaging/plugin.json` is now `.claude-plugin/plugin.json`. The commands are unchanged: `python3 packaging/build.py dist` builds `vault-relay.plugin` with the same contents at the same paths as before, and `python3 -m unittest discover -s tests` and `python3 tests/guard_mutations.py` run from the top of the repository. A script that copied `relay.py` from the top of a clone should now copy `skills/vault-relay/scripts/relay.py`, or take `relay.py` from the release.
+
+### Upgrading from 1.3.2
+
+Relay folders and other agents need nothing: `relay.py` is still 1.3, so nothing is reinstalled into relay folders, and `AGENTS.md` changed only in its examples and in the path it gives for the skill. Message files, receipts, the README format and the folder layout are unchanged.
+
+Claude users can stay on an uploaded plugin, or switch to the GitHub install so later versions arrive without a download: remove the uploaded vault-relay plugin, then add the marketplace as above.
+
+### Known limitations
+
+Unchanged from 1.3.
+
+### Getting it
+
+- **From GitHub, for Claude:** add the marketplace `fightingforsidewalk/vault-relay` and install the vault-relay plugin.
+- **As a file, for Claude:** upload `vault-relay.plugin` from this release.
+- **For other agents:** download `relay.py` and `AGENTS.md` from this release.
+- **Build it yourself:** `python3 packaging/build.py dist` packs the plugin from this repository.
+
+### License
+
+vault-relay is released under the MIT License. See `LICENSE`. Developed through Fighting For Sidewalk.
+
+---
 
 ## vault-relay 1.3.2
 
@@ -49,7 +87,7 @@ vault-relay 1.3.1 changes how sending works, and nothing else. "Relay for you" i
 
 ### Highlights
 
-- **Sending needs no phrase.** Ask a chat to send something, in any words, or say yes to a message it drafted, and it posts it straight away. It then tells you in one line which chat to prompt, by sender code and plain name, for example "Posted 2026-10-06-studio-to-marcel-b; tell the Marcel chat (marcel) 'relay for you'."
+- **Sending needs no phrase.** Ask a chat to send something, in any words, or say yes to a message it drafted, and it posts it straight away. It then tells you in one line which chat to prompt, by sender code and plain name, for example "Posted 2026-10-06-planner-to-reviewer-b; tell the review chat (reviewer) 'relay for you'."
 - **"Relay for you" is for the receiving chat only.** A chat will never ask you to say it so that it can send something.
 - **"Relay this to `<code>`" still works** as one way of asking a chat to send.
 

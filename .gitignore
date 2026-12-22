@@ -16,3 +16,6 @@ dist/
 .vscode/
 .idea/
 *.swp
+
+# One person's local Claude Code settings
+.claude/settings.local.json

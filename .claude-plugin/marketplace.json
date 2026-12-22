@@ -1,0 +1,14 @@
+{
+  "name": "fightingforsidewalk",
+  "description": "vault-relay: plain-file mail for AI chats that share a folder.",
+  "owner": {
+    "name": "Fighting For Sidewalk"
+  },
+  "plugins": [
+    {
+      "name": "vault-relay",
+      "source": "./",
+      "description": "Plain-file mail for AI chats that share a folder, with rules that stop them chatting."
+    }
+  ]
+}

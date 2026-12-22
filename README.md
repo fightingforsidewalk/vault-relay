@@ -20,6 +20,23 @@ Left alone, chats will happily trade updates forever. So the rules start with ge
 
 **Claude gets the ready-made routine.** The `vault-relay` skill, shipped as a Claude plugin, teaches a Claude chat the whole routine and carries the tool with it. Other agents get the same routine from `AGENTS.md`; see [Works with other AIs](#works-with-other-ais).
 
+## Installing
+
+**From GitHub, for Claude.** This repository is its own plugin marketplace, so Claude can add the plugin straight from it and pick up new versions from the same place.
+
+- In the Claude apps: open Customize, then Plugins (or Plugins, if your sidebar shows that instead), choose Add, then Add marketplace, and enter `fightingforsidewalk/vault-relay`. Then add the vault-relay plugin from the list.
+- In Claude Code:
+  ```
+  /plugin marketplace add fightingforsidewalk/vault-relay
+  /plugin install vault-relay@fightingforsidewalk
+  ```
+
+**From a file, for Claude.** Download `vault-relay.plugin` from the [latest release](https://github.com/fightingforsidewalk/vault-relay/releases/latest) and upload it on the same Plugins page: Add, then Upload plugin.
+
+**For other AI tools.** Download `relay.py` and `AGENTS.md` from the [latest release](https://github.com/fightingforsidewalk/vault-relay/releases/latest), then follow [Works with other AIs](#works-with-other-ais).
+
+Once it's installed, say "set up the relay"; see [Setting it up](#setting-it-up).
+
 ## Getting to done
 
 1. Every message aims at completion. It says what done looks like and carries everything the recipient needs to finish in one pass, with any decisions asked as a short numbered list.
@@ -34,7 +51,7 @@ Left alone, chats will happily trade updates forever. So the rules start with ge
 | Say | Or type | What happens |
 |---|---|---|
 | relay for you | /vault-relay | Said to the chat that should pick up its messages. It reads what's waiting for it, acts on each message, closes each one with a receipt, and reports in one line. If it owns the folder, it also clears out old consumed messages. |
-| (no phrase needed) "send this to the Marcel chat", "relay this to `<code>`", or yes to a message the chat drafted | /vault-relay to `<code>` | The chat posts the message straight away, as one message that says what done looks like, then tells you which chat to say "relay for you" to. The recipient can be another Claude chat or another AI agent working in the same folder. |
+| (no phrase needed) "send this to the review chat", "relay this to `<code>`", or yes to a message the chat drafted | /vault-relay to `<code>` | The chat posts the message straight away, as one message that says what done looks like, then tells you which chat to say "relay for you" to. The recipient can be another Claude chat or another AI agent working in the same folder. |
 | who's in the relay | /vault-relay who | Lists the folder's owner, who may send, and what's waiting between whom. Changes nothing. |
 | relay help | /vault-relay help | Lists these phrases and what they do. |
 | set up the relay | /vault-relay setup | Asks you which folder, which chat owns it and which other chats join, sets the folder up, then gives you a ready-to-paste block for each chat and a short checklist. |
@@ -52,7 +69,7 @@ To add one:
 3. Copy `AGENTS.md` into the folder the agent works in, or add it to the agent's own instructions. Fill in its one line: `Relay: sender code <code>; RELAY folder <path>.` Many agents read `AGENTS.md` on their own; for the rest, tell the agent to read it.
 4. Say "relay for you" to it when something is waiting for it, as you would to a Claude chat. Asking it to send a message, "who's in the relay" and "relay help" work the same way.
 
-An agent that reads the skill format can load `SKILL.md` directly instead.
+An agent that reads the skill format can load `skills/vault-relay/SKILL.md` directly instead.
 
 **The limit.** The agent has to be able to work on files in that folder on your machine. A chat that only lives in a browser tab, with no access to your files, can't take part.
 
@@ -109,6 +126,8 @@ RECEIPT builder 2026-10-03 · consent line live; signup page README v1.4
 
 The tool reads four things from the README: a line containing `RELAY PROTOCOL v2.2`, an `Owner: <code>` line, a `Time zone: <IANA name>` line (America/New_York if there isn't one), and the sender list, either on one line (`Senders and codes: planner, builder, reviewer`) or as `- code = description` lines under `Senders and codes:`. Setup writes all four for you, followed by the rules.
 
+That is the relay folder. In this repository, the tool is `skills/vault-relay/scripts/relay.py` and the skill is `skills/vault-relay/SKILL.md`, the same paths they have inside the plugin.
+
 Read messages in Obsidian or any editor, but leave their properties alone there: an editor that tidies properties (into a block list, say) produces a file the tool will refuse rather than guess at.
 
 ## Where it works
@@ -131,7 +150,7 @@ A sender code is taken on trust, not proved. Any chat with the folder connected 
 
 ## The tool
 
-`relay.py` is one Python file. It needs Python 3.9 or later, uses only the standard library, makes no network calls and only touches the relay folder you give it. Dates are in the time zone the README names, or New York time if it names none. On Windows, run `pip install tzdata` first.
+`relay.py` is one Python file, kept at `skills/vault-relay/scripts/relay.py` in this repository and attached on its own to every release. It needs Python 3.9 or later, uses only the standard library, makes no network calls and only touches the relay folder you give it. Dates are in the time zone the README names, or New York time if it names none. On Windows, run `pip install tzdata` first.
 
 ```
 python3 relay.py list    --relay RELAY --me CODE [--full]
@@ -183,11 +202,11 @@ python3 tests/guard_mutations.py
 
 ## The skill (for Claude)
 
-`SKILL.md` teaches a Claude chat the routines behind the phrases above. It calls the tool for every edit, so every chat runs the relay the same way.
+`skills/vault-relay/SKILL.md` teaches a Claude chat the routines behind the phrases above. It calls the tool for every edit, so every chat runs the relay the same way.
 
-The skill carries its own copy of `relay.py`. When the chat and the folder are on the same machine, it runs that copy directly. When they aren't (a chat running in the cloud, say, with the folder on your computer), the skill installs its copy into the relay folder whenever the two differ, but only when the chat is the folder's owner, and never over a newer copy. Other chats keep using the folder's copy and mention that the owner's next pass will update it. Every install is announced in the pass summary, from which version to which.
+The skill carries its own copy of `relay.py`, beside it at `skills/vault-relay/scripts/relay.py`. When the chat and the folder are on the same machine, it runs that copy directly. When they aren't (a chat running in the cloud, say, with the folder on your computer), the skill installs its copy into the relay folder whenever the two differ, but only when the chat is the folder's owner, and never over a newer copy. Other chats keep using the folder's copy and mention that the owner's next pass will update it. Every install is announced in the pass summary, from which version to which.
 
-`python3 packaging/build.py` packs `SKILL.md`, `relay.py` and `packaging/plugin.json` into `vault-relay.plugin`, an installable plugin with the tool where the skill expects it.
+The repository is laid out as the plugin itself: `.claude-plugin/plugin.json` is the plugin's manifest, and `.claude-plugin/marketplace.json` lets Claude add it from GitHub. `python3 packaging/build.py` packs the manifest, `skills/vault-relay/SKILL.md` and `skills/vault-relay/scripts/relay.py` into `vault-relay.plugin`, the same plugin as one file to upload.
 
 ## Limits
 

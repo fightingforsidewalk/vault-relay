@@ -1,4 +1,4 @@
-"""Tests for relay.py.  Run from this folder:  python3 -B -m unittest discover -s tests
+"""Tests for skills/vault-relay/scripts/relay.py.  Run from the repository root:  python3 -B -m unittest discover -s tests
 
 Each test copies tests/fixtures/relay into a temporary folder and works on the copy.
 The six Guard classes each show one of the tool's promises being kept by watching it
@@ -19,7 +19,8 @@ from pathlib import Path
 from unittest import mock
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(Path(os.environ.get("RELAY_TOOL_DIR", HERE.parent))))
+TOOL_DIR = HERE.parent / "skills" / "vault-relay" / "scripts"
+sys.path.insert(0, str(Path(os.environ.get("RELAY_TOOL_DIR", TOOL_DIR))))
 import relay  # noqa: E402
 
 FIXTURE = HERE / "fixtures" / "relay"
@@ -909,10 +910,11 @@ class PluginPackaging(unittest.TestCase):
         build = self._build()
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
-            (root / "packaging").mkdir()
-            (root / "SKILL.md").write_text(
+            (root / ".claude-plugin").mkdir()
+            (root / "skills" / "vault-relay").mkdir(parents=True)
+            (root / "skills" / "vault-relay" / "SKILL.md").write_text(
                 f"---\nname: vault-relay\ndescription: {description}\n---\n\nBody\n", encoding="utf-8")
-            (root / "packaging" / "plugin.json").write_text(json.dumps(manifest), encoding="utf-8")
+            (root / ".claude-plugin" / "plugin.json").write_text(json.dumps(manifest), encoding="utf-8")
             return build.problems(root)
 
     GOOD = {"name": "vault-relay", "version": "9.9.9", "description": "x"}

@@ -3,9 +3,10 @@
     python3 -B tests/guard_mutations.py
 
 A guard test that still passes with its guard removed proves nothing, so this
-copies relay.py (or packaging/build.py) to a temporary folder, breaks one guard
-in the copy, and runs that guard's test class against the broken copy. Every
-line should read 'caught'. Neither file is ever changed.
+copies relay.py (from skills/vault-relay/scripts/) or packaging/build.py to a
+temporary folder, breaks one guard in the copy, and runs that guard's test class
+against the broken copy. Every line should read 'caught'. Neither file is ever
+changed.
 """
 import os
 import subprocess
@@ -14,7 +15,7 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SOURCE = (HERE.parent / "relay.py").read_text(encoding="utf-8")
+SOURCE = (HERE.parent / "skills" / "vault-relay" / "scripts" / "relay.py").read_text(encoding="utf-8")
 BUILD_SOURCE = (HERE.parent / "packaging" / "build.py").read_text(encoding="utf-8")
 
 MUTATIONS = {

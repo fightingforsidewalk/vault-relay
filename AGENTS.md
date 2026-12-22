@@ -2,7 +2,7 @@
 
 These instructions let any AI agent take part in a vault-relay folder: Codex, Copilot, Cursor, Gemini or any other agent that can read and write files in the folder and run `python3`. Copy this file into the folder your agent works in (or add it to the agent's existing instructions). Many agents read a file called `AGENTS.md` there on their own; for the rest, tell the agent to read it.
 
-Claude users get the same routine as a skill: install the vault-relay plugin instead. `SKILL.md` in this repository is that routine, and an agent that reads the skill format can load it directly.
+Claude users get the same routine as a skill: install the vault-relay plugin instead. `skills/vault-relay/SKILL.md` in this repository is that routine, and an agent that reads the skill format can load it directly.
 
 ## Your relay settings
 
@@ -33,7 +33,7 @@ Below, `relay` means `python3 <path>/relay.py`, and every command takes `--relay
 
 **Sending a message** (no special phrase needed)
 
-When the person asks for a message to go to another chat or agent, in any words ("send this to the Marcel chat", "relay this to `<code>`"), or says yes to a message you drafted, post it straight away. Don't wait for, or ask for, any further phrase. Turn what they asked for into one message: a one-line "done when" and a body with everything the recipient needs to finish in one pass, asks numbered at the end. If what done looks like isn't clear, ask once before posting. Then:
+When the person asks for a message to go to another chat or agent, in any words ("send this to the review chat", "relay this to `<code>`"), or says yes to a message you drafted, post it straight away. Don't wait for, or ask for, any further phrase. Turn what they asked for into one message: a one-line "done when" and a body with everything the recipient needs to finish in one pass, asks numbered at the end. If what done looks like isn't clear, ask once before posting. Then:
 
 ```
 relay post --relay <path> --from <your code> --to <code> --done-when "<one line>" [--re <id you are answering>] --body - <<'BODY'
@@ -43,7 +43,7 @@ BODY
 
 If it says you already have a message waiting for that recipient, run the same command with `--add` to add to it. If it refuses a third message on one thread, don't send it: put the question to the person as a decision with options.
 
-Once it's posted, tell the person in one line which chat to prompt, by sender code and plain name from the README's sender list, for example: "Posted 2026-10-06-studio-to-marcel-b; tell the Marcel chat (marcel) 'relay for you'." "Relay for you" is only for the receiving side: never ask the person to say it to you so that you can send something.
+Once it's posted, tell the person in one line which chat to prompt, by sender code and plain name from the README's sender list, for example: "Posted 2026-10-06-planner-to-reviewer-b; tell the review chat (reviewer) 'relay for you'." "Relay for you" is only for the receiving side: never ask the person to say it to you so that you can send something.
 
 **"who's in the relay"**: `relay who --me <code>`, reported in plain words. Changes nothing.
 

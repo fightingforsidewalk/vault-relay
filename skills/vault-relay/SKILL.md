@@ -14,7 +14,7 @@ The tool ships with this skill at `scripts/relay.py` in this skill's folder (the
 | Say | Or | What happens |
 |---|---|---|
 | relay for you | /vault-relay | This chat reads what's waiting for it, acts on each message, closes it with a receipt, and reports in one line (section 3). |
-| (no phrase needed) "send this to the Marcel chat", "relay this to `<code>`", or yes to a message you drafted | /vault-relay to `<code>` | Posts the message straight away, then tells the person which chat to prompt with "relay for you" (section 5). The recipient can be another Claude chat or another AI agent working in the same folder. |
+| (no phrase needed) "send this to the review chat", "relay this to `<code>`", or yes to a message you drafted | /vault-relay to `<code>` | Posts the message straight away, then tells the person which chat to prompt with "relay for you" (section 5). The recipient can be another Claude chat or another AI agent working in the same folder. |
 | who's in the relay | /vault-relay who | Lists the folder's owner, who may send, and what's waiting, in plain words. Changes nothing (section 4). |
 | relay help | /vault-relay help | Shows this list. |
 | set up the relay | /vault-relay setup | Asks which folder, which chat owns it and who else joins, sets the folder up, then gives a ready-to-paste block for each chat and a short checklist (section 1). If the relay already exists, says so and shows who's in it. |
@@ -94,9 +94,9 @@ Run `<tool> who --me <code>` and report it in plain words, for example: "Owner p
 
 ## 5. Sending a message
 
-**Sending needs no special phrase.** When the person asks for a message to go to another chat, in any words ("send this to the Marcel chat", "relay this to `<code>`", /vault-relay to `<code>`), or says yes to a message you drafted for them, post it straight away with the tool. Don't wait for, or ask for, any further phrase. Turn what they asked for into one message: a one-line "done when" and a body with everything the recipient needs to finish in one pass, asks numbered at the end. If what done looks like isn't clear from the conversation, ask once before posting. Check the recipient's code against the README's sender list first; if it isn't there, say so and stop.
+**Sending needs no special phrase.** When the person asks for a message to go to another chat, in any words ("send this to the review chat", "relay this to `<code>`", /vault-relay to `<code>`), or says yes to a message you drafted for them, post it straight away with the tool. Don't wait for, or ask for, any further phrase. Turn what they asked for into one message: a one-line "done when" and a body with everything the recipient needs to finish in one pass, asks numbered at the end. If what done looks like isn't clear from the conversation, ask once before posting. Check the recipient's code against the README's sender list first; if it isn't there, say so and stop.
 
-Once it's posted, tell the person in one line which chat to prompt, by sender code and plain name (the description in the README's sender list), for example: "Posted 2026-10-06-studio-to-marcel-b; tell the Marcel chat (marcel) 'relay for you'."
+Once it's posted, tell the person in one line which chat to prompt, by sender code and plain name (the description in the README's sender list), for example: "Posted 2026-10-06-planner-to-reviewer-b; tell the review chat (reviewer) 'relay for you'."
 
 The rules below still apply.
 
