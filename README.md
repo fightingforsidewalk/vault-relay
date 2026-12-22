@@ -22,16 +22,16 @@ Left alone, chats will happily trade updates forever. So the rules start with ge
 
 ## Installing
 
+**From a file, for Claude.** Download `vault-relay.plugin` from the [latest release](https://github.com/fightingforsidewalk/vault-relay/releases/latest) and upload it in the Claude apps: open Customize, then Plugins (or Plugins, if your sidebar shows that instead), choose Add, then Upload plugin.
+
 **From GitHub, for Claude.** This repository is its own plugin marketplace, so Claude can add the plugin straight from it and pick up new versions from the same place.
 
-- In the Claude apps: open Customize, then Plugins (or Plugins, if your sidebar shows that instead), choose Add, then Add marketplace, and enter `fightingforsidewalk/vault-relay`. Then add the vault-relay plugin from the list.
+- In the Claude apps: on the same Plugins page, choose Add, then Add marketplace, and enter `fightingforsidewalk/vault-relay`. Then add the vault-relay plugin from the list. The app may refuse to add the marketplace, saying the repository was not found, unless you connect GitHub to it. The file upload above works without that.
 - In Claude Code:
   ```
   /plugin marketplace add fightingforsidewalk/vault-relay
   /plugin install vault-relay@fightingforsidewalk
   ```
-
-**From a file, for Claude.** Download `vault-relay.plugin` from the [latest release](https://github.com/fightingforsidewalk/vault-relay/releases/latest) and upload it on the same Plugins page: Add, then Upload plugin.
 
 **For other AI tools.** Download `relay.py` and `AGENTS.md` from the [latest release](https://github.com/fightingforsidewalk/vault-relay/releases/latest), then follow [Works with other AIs](#works-with-other-ais).
 
