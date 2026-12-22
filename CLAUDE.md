@@ -26,7 +26,10 @@ reported in the handback, with the reason.
 
 **Do not go looking for a credential.** The only ones in play are the GitHub CLI's own login
 and the signing key git is already configured with; read neither, and do not list containers,
-images, packages, processes or anything else on the machine.
+images, packages, processes or anything else on the machine. Whatever else needs a credential
+the human ran before the box, and the box's Keyboard first line says what; if what that
+should have left behind is missing, stop and say so. A box's Signing key line may name one
+public key file outside this repository: read that file and nothing beside it.
 
 **This repository is public.** Nothing committed here may name a private folder path, a
 private document, or a person or team behind the work beyond what `LICENSE` and the README
@@ -84,7 +87,9 @@ Verified by running them once on 2026-12-21, Python 3.9.6, from the repository r
   comment in the tests is not backed by any configured linter. No criterion may name a
   linter, a type checker or a CI check other than that one.
 - **A failed gate is not rerun without the human's word.** If your own new code is the
-  cause, fix it and say so; the rerun still waits.
+  cause, fix it and say so; the rerun still waits. A gate that fails the same way on the
+  rerun is a defect in the gate or in the change: it is fixed, never run a third time. A
+  third run only finds out whether the failure can be made to go away.
 
 ## Architecture
 
@@ -171,7 +176,9 @@ removes them.
   what it described, a judgment call, a scope edge — is numbered under Surprises with what you
   did and why. Silently skipping and silently doing extra are equally wrong.
 - **DEVIATIONS ARE ARGUED.** If you do something a convention here says not to, or skip
-  something it says to do, the handback carries the *argument*, not just the fact.
+  something it says to do, the handback carries the *argument*, not just the fact. Where
+  the box numbers its decisions, a departure is reported by number, "departed from decision
+  4", with the argument.
 - **STOPS ARE HARD.** "Show X and wait" means nothing downstream of the stop runs before the
   human approves, and no "while I'm waiting." Approval is whatever they say that plainly
   means yes, in their own words; there is no keyword to ask for. An internal stop survives
@@ -182,10 +189,15 @@ removes them.
   the layer that enforces, and claim only that one. And an instrument's refusal is not a
   measurement: a request a bot filter blocked, a page a cache answered, a scan a proxy
   intercepted — each returns something shaped like a result. Report inconclusive and reach for
-  a different instrument rather than reading the refusal as the answer.
+  a different instrument rather than reading the refusal as the answer. A model of a third
+  party written with the change (a stand-in API, an evaluator for a vendor's query language)
+  proves the calling code, never the third party: the model and its author share the same
+  wrong belief. The vendor's own tool decides, and the handback says which of the two ran.
 - **SAY HOW YOU KNOW.** Each claim says whether it was observed, read in code or
   configuration, or inferred. An inference is never presented as observed. A CI result is read
   from the run's own record for the head commit, never from a watch command's exit status.
+  A platform behaviour the box quotes under Reads first is read, not observed; where the box
+  says the page is silent, the behaviour is unproven until you have seen it.
 - **SHOW THAT THE TESTS CAN FAIL.** A test that cannot fail proves nothing. Break or revert
   the change on purpose and name the tests or checks that fail; then restore the file and
   compare it byte for byte, or run the control in a scratch copy. A control with nothing
@@ -216,7 +228,8 @@ removes them.
   rotate, and saying so is far cheaper than the rotation.
 - **A FINDING IS COUNTED, NEVER QUOTED.** When a task looks for a path, a name or a secret,
   what was found is never printed, committed or written anywhere. Report only whether it was
-  found, in which kind of file, and how many times.
+  found, in which kind of file, and how many times. A list of words a box gives for a scan
+  is used for the scan and written nowhere: no file, no commit, no handback.
 - **KNOW WHAT THE REPOSITORY PUBLISHES.** No site is deployed from this repo, so the root is no
   document root — but the repository itself is public on GitHub, so every committed file, this
   one included, is published the moment it is pushed. The root is also the plugin root: an
@@ -234,9 +247,22 @@ removes them.
   restore the affected files and prove the tree is clean with `git status --porcelain`.
 - **DEPENDENCIES WAIT, AND NO MACHINE MERGES THEM.** A dependency version, the compiler's
   included, is taken only once it is seven days old by its release date, because most poisoned
-  releases are caught and pulled within days. A fix for a published advisory is the
-  exception. An automated update pull request is read and applied by a task, never merged by
-  a machine. This repo's only third-party dependency is `actions/checkout` in
+  releases are caught and pulled within days. There are two exceptions and no others. One
+  is a fix for a published advisory. The other is a release by this repository's own owner
+  whose tag you have verified, with `git tag -v`, as signed by the owner's own key: the wait
+  guards against a stranger's release, and that one is not a stranger's. Anyone else's
+  release keeps the wait, signed or not. An automated update pull request is read and
+  applied by a task, never merged.
+  The task reads the release notes from the current major version to the new one and lists
+  each breaking change with whether it touches this repository. A change to CI configuration
+  stops for review. Then the task proves the update with a run of the thing the change
+  touches: when an action carries the credential a job pushes with, see that job push. The
+  updater closes its own pull request once main has the change. Where an automated updater
+  opens the pull requests, its own configuration holds the wait; that file is the human's
+  to set. For the human: the updater's setting, and in the same optional tier a check that
+  every commit is signed by a trusted key, are described in `ADOPT.md` at
+  https://github.com/fightingforsidewalk/claude-code-discipline. Nothing there is the
+  agent's to do. This repo's only third-party dependency is `actions/checkout` in
   `.github/workflows/signers.yml`, pinned to a full commit hash with its version in a
   trailing comment. There is no Dependabot and no other automated updater, so that pin is
   updated by hand, under the seven-day rule.
@@ -273,7 +299,14 @@ removes them.
   Never a bare "clean". When the claim is that a defect is fixed, the red step comes first:
   reproduce, then fix, then show the refusal.
 - **COMMITS AND TAGS ARE SIGNED WITH THE HUMAN'S KEY.** Never create, change or disable
-  signing configuration. If signing fails, stop and report.
+  signing configuration. If signing fails, stop and report. Where the box carries a Signing
+  key line, signed means signed by the key it names: compare the fingerprint git prints for
+  the commit, and for a tag, with the one the named public key file prints, and read only
+  that public file. Any other key, or none, stops before the push. Signing makes a commit
+  verifiable, and only a branch rule makes main refuse an unsigned one. That rule is set by
+  the human in the repository's settings and is never yours to set or change. For the
+  human: the settings, and their limits, are under Repository settings in `ADOPT.md` at
+  https://github.com/fightingforsidewalk/claude-code-discipline.
 - **CLOSING THE TASK.** One coherent commit, message in the repo's existing style; a second
   only if CI forces a fix; never a force-push. The author is the human's no-reply address and
   the commit is signed; anything else stops before the push. Then push, then **verify the
@@ -288,7 +321,14 @@ Every session that changes anything ends with a fenced handback — one copy-pas
 the human hands straight back to the project's planning chat. It is a status relay, not a
 narrative; keep it tight and factual. Every label is present every time; one with nothing to
 report says "none" or "nothing". Files changed, Verified, NOT verified, Next and Surprises
-are numbered lists.
+are numbered lists. A read-only box changes nothing and ends with one too.
+
+Above the block go two to five plain sentences a person can act on without reading it: what
+was done, where it stands, and what is theirs to do. The block is for the planning chat, and
+the person carrying it should not have to parse it to know what happened. When the session
+stopped at a gate, the reply ends, below the block, with the one question the human must
+answer. A read-only box's tables also go below the block, before any such question. Nothing
+else follows it.
 
     === HANDBACK → planning chat ===
     Task:          <the box's number, then one line — what this work was>
@@ -299,8 +339,9 @@ are numbered lists.
                     each warning" · relay.py in diff? yes/no · the negative control and what
                     failed under it · or "not run (why)">
     Git:           <hash + "pushed, verified on origin/main" | "NOT pushed — <why>">
-    Deploy:        <what the push sets in motion per target, what to check afterwards, and
-                    what you can and cannot observe from this seat>
+    Deploy:        <per target, its state: NOT pushed | pushed | deployed | committed, not
+                    applied; proof owed. Then what the push sets in motion, what to check
+                    afterwards, and what you can and cannot observe from this seat>
     Verified:      1. <what you actually OBSERVED, at the layer you observed it — live DB |
                        live endpoint | library | render — never phrased to imply a stronger
                        layer>
@@ -328,7 +369,13 @@ Line notes, where the shape is not self-evident:
   observe from a CLI seat. There is no production service; a release's page and assets are
   reachable from here with `gh`, and the files a GitHub install reads are reachable as raw
   files on `main`, so check them rather than imply it. What an app does when someone adds the
-  marketplace is not observable from here. Never list a routine deploy as a step.
+  marketplace is not observable from here. Each target is in one of four states: not pushed,
+  pushed, deployed, or **committed, not applied; proof owed**. The fourth is for
+  configuration kept as code (infrastructure, a ruleset, a schedule) that is in the history
+  and has not been applied to the live system: name what is unapplied, and the proof owed
+  when it is applied. Config kept as code can sit unapplied, and the next apply then carries
+  changes nobody proved. Naming the state is a report, not a step: never list a routine
+  deploy as a step.
 - **Verified** is a layer claim. Name the layer you actually reached and stop there.
 - **NOT verified** says plainly what was not checked.
 - **Next** is what the human needs to do. A command for the human is written for the shell

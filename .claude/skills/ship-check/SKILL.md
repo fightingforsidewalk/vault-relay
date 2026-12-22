@@ -50,4 +50,7 @@ the root of the claude-code-discipline package
 
 6. BEFORE PACKAGING. Run sections 1, 2 and 5 on the final tree, not the draft. List every file
    going out. Name any section that did not apply and why. If a second reviewer exists
-   (another chat, a linter, a scanner), say so and invite it.
+   (another chat, a linter, a scanner), say so and invite it. History cleaned before a
+   repository goes public is not published by a force-push, which leaves the replaced
+   commits served by their hash: the human deletes the repository and recreates it from the
+   cleaned clone with one ordinary push.
