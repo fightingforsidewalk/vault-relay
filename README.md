@@ -56,7 +56,7 @@ Once it's installed, say "set up the relay"; see [Setting it up](#setting-it-up)
 | relay help | /vault-relay help | Lists these phrases and what they do. |
 | set up the relay | /vault-relay setup | Asks you which folder, which chat owns it and which other chats join, sets the folder up, then gives you a ready-to-paste block for each chat and a short checklist. |
 
-The phrases work because the chat recognises them and loads the skill. Typing the slash form calls the skill directly, which is the surer route; both do the same thing. Sending never needs "relay for you": that phrase is only ever said to the receiving chat. These are the Claude skill's phrases. `AGENTS.md` teaches other AI agents the same ones.
+The phrases work because the chat recognizes them and loads the skill. Typing the slash form calls the skill directly, which is the surer route; both do the same thing. Sending never needs "relay for you": that phrase is only ever said to the receiving chat. These are the Claude skill's phrases. `AGENTS.md` teaches other AI agents the same ones.
 
 ## Works with other AIs
 

@@ -84,7 +84,7 @@ Below, `<tool>` means whichever copy this step chose: `python3 <bundled>` on the
    d. If you can't finish it, leave it pending and name what blocks it in your reply to the person.
 5. Send at most one message to any one recipient, and only when the next section says to.
 6. If you are the folder's owner (`Owner:` in its README): `<tool> prune --me <code> --dry-run`, then `<tool> prune --me <code>`. It deletes consumed messages past the 14-day hold, nothing else. If it stops because deleting isn't permitted, ask the host for delete permission on the RELAY folder once if it offers that, otherwise tell the person in one line. Never prune if you aren't the owner.
-7. End the turn with nothing pending for you as ACTION, or with one line to the person naming the blocker. Summarise the pass in one line, for example "Relay: consumed 2026-10-03-planner-to-builder-a; read 1 FYI; pruned 2; installed relay.py 1.1 -> 1.2", or "Relay: nothing for `<code>`". If the pass posted a reply, add the line from section 5 saying which chat to prompt.
+7. End the turn with nothing pending for you as ACTION, or with one line to the person naming the blocker. Summarize the pass in one line, for example "Relay: consumed 2026-10-03-planner-to-builder-a; read 1 FYI; pruned 2; installed relay.py 1.1 -> 1.2", or "Relay: nothing for `<code>`". If the pass posted a reply, add the line from section 5 saying which chat to prompt.
 
 "Relay for you" is only ever for the receiving side. Never ask the person to say it to you so that you can send something.
 

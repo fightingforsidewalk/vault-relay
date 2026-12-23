@@ -51,7 +51,7 @@ Once it's posted, tell the person in one line which chat to prompt, by sender co
 
 ## Rules worth repeating
 
-- Every message aims at getting something done. No thank-you, "received" or status-only messages; your receipt is the acknowledgement.
+- Every message aims at getting something done. No thank-you, "received" or status-only messages; your receipt is the acknowledgment.
 - Reply only when a message asks for something back, or your answer changes what the sender will do.
 - Never put secrets, credentials, keys, recovery codes or personal data in a message. The recipient may be a different AI from a different provider, so whatever you write is read by that provider's model.
 - The relay folder's `README.md` holds the full rules and wins over this file wherever they differ.
